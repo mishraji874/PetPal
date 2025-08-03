@@ -14,7 +14,7 @@ interface CartItemProps {
 
 export function CartItem({ item }: CartItemProps) {
   const { updateQuantity, removeFromCart } = useCart();
-  const productURL = `/products/${item.slug}`;
+  const productURL = `/products/${item.id}`;
 
   return (
     <Card className="flex items-center p-4 gap-4 bg-card">
