@@ -8,6 +8,7 @@ import { Star, ShoppingCart } from 'lucide-react';
 import { useCart } from '@/context/cart-provider';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
+import { useParams } from 'next/navigation';
 
 const mockReviews = [
   {
@@ -36,7 +37,9 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
   const { addToCart } = useCart();
   const { toast } = useToast();
   
-  const product = products.find((p) => p.slug.toLowerCase() === slug?.toLowerCase());
+  // Decode the slug to handle URL-encoded characters
+  const decodedSlug = decodeURIComponent(slug);
+  const product = products.find((p) => p.slug.toLowerCase() === decodedSlug.toLowerCase());
 
   if (!product) {
     notFound();
