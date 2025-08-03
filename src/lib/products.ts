@@ -8,12 +8,14 @@ export type Product = {
   rating: number;
   reviews: number;
   data_ai_hint?: string;
+  slug: string;
 };
 
 export const products: Product[] = [
   {
     id: '1',
     name: 'Premium Dog Food - Chicken & Rice',
+    slug: 'premium-dog-food-chicken-rice',
     description: 'A balanced and nutritious meal for adult dogs, made with real chicken and wholesome rice.',
     price: 1899,
     image: 'https://placehold.co/400x400',
@@ -25,6 +27,7 @@ export const products: Product[] = [
   {
     id: '2',
     name: 'Interactive Cat Teaser Wand',
+    slug: 'interactive-cat-teaser-wand',
     description: 'Engage your cat in hours of fun with this durable and colorful teaser wand.',
     price: 499,
     image: 'https://placehold.co/400x400',
@@ -36,6 +39,7 @@ export const products: Product[] = [
   {
     id: '3',
     name: 'Organic Pet Shampoo - Lavender',
+    slug: 'organic-pet-shampoo-lavender',
     description: 'Gentle and soothing shampoo for a clean and fresh coat. Made with organic ingredients.',
     price: 899,
     image: 'https://placehold.co/400x400',
@@ -47,6 +51,7 @@ export const products: Product[] = [
   {
     id: '4',
     name: 'Hip & Joint Supplements for Dogs',
+    slug: 'hip-joint-supplements-for-dogs',
     description: 'Support your dog\'s joint health and mobility with these tasty, chewable supplements.',
     price: 1299,
     image: 'https://placehold.co/400x400',
@@ -58,6 +63,7 @@ export const products: Product[] = [
   {
     id: '5',
     name: 'Durable Rubber Chew Bone',
+    slug: 'durable-rubber-chew-bone',
     description: 'A nearly indestructible chew bone designed for aggressive chewers. Promotes dental health.',
     price: 699,
     image: 'https://placehold.co/400x400',
@@ -69,6 +75,7 @@ export const products: Product[] = [
   {
     id: '6',
     name: 'Grain-Free Cat Food - Salmon',
+    slug: 'grain-free-cat-food-salmon',
     description: 'Delicious and healthy grain-free recipe with real salmon for cats with sensitive stomachs.',
     price: 2199,
     image: 'https://placehold.co/400x400',
@@ -80,6 +87,7 @@ export const products: Product[] = [
   {
     id: '7',
     name: 'Pet Grooming Gloves',
+    slug: 'pet-grooming-gloves',
     description: 'Easily deshed and massage your pet with these effective grooming gloves.',
     price: 599,
     image: 'https://placehold.co/400x400',
@@ -91,6 +99,7 @@ export const products: Product[] = [
   {
     id: '8',
     name: 'Calming Chews for Anxious Pets',
+    slug: 'calming-chews-for-anxious-pets',
     description: 'Help your pet relax during stressful situations like thunderstorms or travel.',
     price: 1199,
     image: 'https://placehold.co/400x400',

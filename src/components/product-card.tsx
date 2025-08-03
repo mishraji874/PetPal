@@ -26,7 +26,7 @@ export function ProductCard({ product }: ProductCardProps) {
     })
   };
 
-  const productURL = `/products/${product.id}`;
+  const productURL = `/products/${product.category.toLowerCase()}/${product.slug}`;
 
   return (
     <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
