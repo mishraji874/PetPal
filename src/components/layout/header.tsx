@@ -8,14 +8,22 @@ import { useCart } from '@/context/cart-provider';
 import { Badge } from '@/components/ui/badge';
 import { CartSheet } from '../cart-sheet';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
+import { Sheet, SheetTrigger } from '../ui/sheet';
+import { products } from '@/lib/products';
+import { ThemeToggle } from '../theme-toggle';
 
-const navLinks = [
-  { href: '/category/food', label: 'Food' },
-  { href: '/category/toys', label: 'Toys' },
-  { href: '/category/grooming', label: 'Grooming' },
-  { href: '/category/deals', label: 'Deals' },
-];
+const categories = ['Food', 'Toys', 'Grooming', 'Health'];
+
+const navLinks = categories.map(category => {
+  const count = products.filter(p => p.category === category).length;
+  return {
+    href: `/category/${category.toLowerCase()}`,
+    label: category,
+    count: count
+  };
+});
+
+navLinks.push({ href: '/category/deals', label: 'Deals', count: 0 });
 
 export function Header() {
   const { cartItems } = useCart();
@@ -35,9 +43,10 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="transition-colors hover:text-primary"
+              className="transition-colors hover:text-primary flex items-center gap-1.5"
             >
               {link.label}
+              {link.count > 0 && <Badge variant="secondary" className="rounded-full h-5 w-5 justify-center p-0">{link.count}</Badge>}
             </Link>
           ))}
         </nav>
@@ -56,7 +65,8 @@ export function Header() {
             </form>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
             <Button variant="ghost" size="icon" asChild>
               <Link href="/login">
                 <User className="h-5 w-5" />
