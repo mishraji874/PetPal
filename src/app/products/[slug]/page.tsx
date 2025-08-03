@@ -1,5 +1,6 @@
+
 'use client';
-import { notFound, useParams } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { products, type Product } from '@/lib/products';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -29,13 +30,13 @@ const mockReviews = [
   },
 ];
 
-export default function ProductDetailPage() {
-  const params = useParams();
+// This is now a Server Component that receives params from the URL
+export default function ProductDetailPage({ params }: { params: { slug: string } }) {
   const { slug } = params;
   const { addToCart } = useCart();
   const { toast } = useToast();
   
-  const product = products.find((p) => p.slug.toLowerCase() === (slug as string)?.toLowerCase());
+  const product = products.find((p) => p.slug.toLowerCase() === slug?.toLowerCase());
 
   if (!product) {
     notFound();
