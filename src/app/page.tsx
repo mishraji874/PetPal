@@ -75,7 +75,7 @@ export default function Home() {
             </p>
             <div className="mt-8 flex justify-center lg:justify-start gap-4">
               <Button size="lg" asChild><Link href="/category/deals">Shop All Products</Link></Button>
-              <Button size="lg" variant="outline">Learn More</Button>
+              <Button size="lg" variant="outline" asChild><Link href="/about">Learn More</Link></Button>
             </div>
           </div>
           <Carousel
@@ -186,7 +186,7 @@ export default function Home() {
                 <p className="text-muted-foreground">
                     At PetPal India, we're pet lovers just like you. We handpick every item in our store to ensure it meets the highest standards of quality and safety. From nutritious meals to engaging toys, we provide everything you need to keep your pet happy, healthy, and thriving.
                 </p>
-                <Button>Learn More</Button>
+                <Button asChild><Link href="/about">Learn More</Link></Button>
             </div>
           </div>
         </div>
