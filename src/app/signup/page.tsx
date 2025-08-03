@@ -13,15 +13,17 @@ import { PawPrint } from "lucide-react"
 
 export default function SignupPage() {
   return (
-    <div className="flex items-center justify-center min-h-[80vh] bg-background px-4">
-        <Card className="mx-auto max-w-sm w-full">
+    <div className="flex items-center justify-center min-h-[calc(100vh-8rem)] bg-background px-4 py-12">
+        <Card className="mx-auto max-w-sm w-full shadow-xl">
             <CardHeader className="text-center">
-                <PawPrint className="mx-auto h-10 w-10 text-primary mb-2" />
-                <CardTitle className="text-2xl font-headline">Create an Account</CardTitle>
+                <Link href="/" className="inline-block mx-auto mb-4">
+                    <PawPrint className="mx-auto h-12 w-12 text-primary" />
+                </Link>
+                <CardTitle className="text-2xl">Create an Account</CardTitle>
                 <CardDescription>Join our community of pet lovers!</CardDescription>
             </CardHeader>
             <CardContent>
-                <div className="grid gap-4">
+                <form className="grid gap-4">
                 <div className="grid grid-cols-2 gap-4">
                     <div className="grid gap-2">
                     <Label htmlFor="first-name">First name</Label>
@@ -45,13 +47,13 @@ export default function SignupPage() {
                     <Label htmlFor="password">Password</Label>
                     <Input id="password" type="password" />
                 </div>
-                <Button type="submit" className="w-full">
+                <Button type="submit" className="w-full mt-2">
                     Create an account
                 </Button>
-                </div>
-                <div className="mt-4 text-center text-sm">
+                </form>
+                <div className="mt-4 text-center text-sm text-muted-foreground">
                 Already have an account?{" "}
-                <Link href="/login" className="underline">
+                <Link href="/login" className="underline text-primary hover:text-primary/80">
                     Log in
                 </Link>
                 </div>

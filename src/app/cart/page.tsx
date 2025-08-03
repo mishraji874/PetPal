@@ -16,10 +16,12 @@ export default function CartPage() {
 
   if (cartItems.length === 0) {
     return (
-      <div className="container mx-auto px-4 md:px-6 py-12 text-center">
-        <Package className="mx-auto h-24 w-24 text-muted-foreground" />
-        <h1 className="mt-4 text-3xl font-bold font-headline">Your Cart is Empty</h1>
-        <p className="mt-2 text-muted-foreground">Looks like you haven't added anything to your cart yet.</p>
+      <div className="container mx-auto px-4 md:px-6 py-12 text-center h-[calc(100vh-10rem)] flex flex-col justify-center items-center">
+        <div className="bg-secondary p-6 rounded-full">
+            <Package className="h-16 w-16 text-muted-foreground" />
+        </div>
+        <h1 className="mt-6 text-3xl font-bold">Your Cart is Empty</h1>
+        <p className="mt-2 text-muted-foreground">Looks like you haven't added anything yet.</p>
         <Button asChild className="mt-6">
           <Link href="/">Start Shopping</Link>
         </Button>
@@ -29,9 +31,9 @@ export default function CartPage() {
 
   return (
     <div className="container mx-auto px-4 md:px-6 py-12">
-      <div className="flex items-center gap-4 mb-8">
-        <ShoppingCart className="w-8 h-8 text-primary" />
-        <h1 className="text-3xl md:text-4xl font-bold font-headline">Your Shopping Cart</h1>
+      <div className="mb-8">
+        <h1 className="text-3xl md:text-4xl font-bold">Your Cart</h1>
+        <p className="text-muted-foreground">Review your items and proceed to checkout.</p>
       </div>
       <div className="grid md:grid-cols-[1fr_400px] gap-8 items-start">
         <div className="flex flex-col gap-4">
@@ -40,27 +42,27 @@ export default function CartPage() {
           ))}
         </div>
         
-        <Card className="sticky top-24">
+        <Card className="sticky top-24 shadow-lg">
           <CardHeader>
             <CardTitle>Order Summary</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-4 text-base">
             <div className="flex justify-between">
-              <span>Subtotal</span>
+              <span className="text-muted-foreground">Subtotal</span>
               <span>₹{subtotal.toLocaleString()}</span>
             </div>
             <div className="flex justify-between">
-              <span>Shipping</span>
+              <span className="text-muted-foreground">Shipping</span>
               <span>₹{shipping.toLocaleString()}</span>
             </div>
             <Separator />
-            <div className="flex justify-between font-bold text-lg">
+            <div className="flex justify-between font-semibold text-lg">
               <span>Total</span>
               <span>₹{total.toLocaleString()}</span>
             </div>
           </CardContent>
           <CardFooter>
-            <Button className="w-full" asChild>
+            <Button className="w-full" size="lg" asChild>
               <Link href="/checkout">Proceed to Checkout</Link>
             </Button>
           </CardFooter>

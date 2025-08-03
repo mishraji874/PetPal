@@ -17,12 +17,19 @@ export default function CategoryPage() {
         notFound();
     }
 
-    const filteredProducts = products.filter(p => p.category.toLowerCase() === categoryName.toLowerCase());
+    const filteredProducts = categoryName.toLowerCase() === 'deals' 
+        ? products // Show all products for 'Deals' for now
+        : products.filter(p => p.category.toLowerCase() === categoryName.toLowerCase());
 
     return (
         <div className="container mx-auto px-4 md:px-6 py-12">
             <div className="flex flex-col items-center justify-between gap-4 md:flex-row mb-8">
-                <h1 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">{categoryName}</h1>
+                <div>
+                    <h1 className="text-3xl md:text-4xl font-bold tracking-tight">{categoryName}</h1>
+                    <p className="text-muted-foreground mt-1">
+                        Showing {filteredProducts.length} of {products.length} products
+                    </p>
+                </div>
                 <div className="flex w-full max-w-md items-center gap-2">
                     <div className="relative flex-1">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
@@ -51,7 +58,7 @@ export default function CategoryPage() {
             ) : (
                 <div className="text-center py-20">
                      <PawPrint className="mx-auto h-24 w-24 text-muted-foreground" />
-                     <h2 className="mt-4 text-2xl font-bold font-headline">Coming Soon!</h2>
+                     <h2 className="mt-4 text-2xl font-bold">Coming Soon!</h2>
                      <p className="mt-2 text-muted-foreground">We're working on bringing the best {categoryName} to our store. Check back soon!</p>
                 </div>
             )}
