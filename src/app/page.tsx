@@ -67,30 +67,29 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
-      <section className="relative w-full py-20 md:py-32 lg:py-40 bg-background">
-        <div className="container mx-auto px-4 md:px-6 grid lg:grid-cols-2 gap-12 items-center">
-          <div className="text-center lg:text-left">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline font-bold tracking-tighter text-foreground leading-tight">
-              Premium Care for Your Best Friend
+      <section className="relative w-full h-[60vh] md:h-[70vh] flex items-center justify-center text-center text-white overflow-hidden">
+        <div className="absolute inset-0 w-full h-full">
+            <Image
+                src="https://placehold.co/1920x1080"
+                alt="A happy pet"
+                data-ai-hint="happy pet"
+                fill
+                className="object-cover"
+            />
+            <div className="absolute inset-0 bg-black/50"></div>
+        </div>
+        <div className="relative z-10 container mx-auto px-4 md:px-6">
+            <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tight leading-tight drop-shadow-lg">
+              Everything Your Pet Deserves
             </h1>
-            <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0">
-              Discover a curated selection of high-quality food, toys, and essentials. Everything your pet deserves, delivered with love.
+            <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto drop-shadow-md">
+              From premium nutrition to the most playful toys, discover everything your best friend needs for a happy, healthy life.
             </p>
-            <div className="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
-              <Button size="lg" asChild><Link href="/category/deals">Explore Products</Link></Button>
-              <Button size="lg" variant="outline" asChild><Link href="/about">About Us</Link></Button>
+            <div className="mt-8">
+              <Button size="lg" asChild>
+                <Link href="/category/deals">Shop All Products</Link>
+              </Button>
             </div>
-          </div>
-          <div className="w-full max-w-md lg:max-w-lg mx-auto">
-             <Image
-                src="https://placehold.co/600x600"
-                alt="Happy dog"
-                data-ai-hint="happy dog"
-                width={600}
-                height={600}
-                className="rounded-full shadow-2xl aspect-square object-cover"
-              />
-          </div>
         </div>
       </section>
 
