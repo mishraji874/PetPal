@@ -14,6 +14,7 @@ interface CartItemProps {
 
 export function CartItem({ item }: CartItemProps) {
   const { updateQuantity, removeFromCart } = useCart();
+  const productURL = `/products/${item.id}`;
 
   return (
     <Card className="flex items-center p-4 gap-4">
@@ -21,7 +22,7 @@ export function CartItem({ item }: CartItemProps) {
         <Image src={item.image} alt={item.name} fill className="object-cover" />
       </div>
       <div className="flex-1">
-        <Link href={`/products/${item.id}`} className="font-medium hover:text-primary">{item.name}</Link>
+        <Link href={productURL} className="font-medium hover:text-primary">{item.name}</Link>
         <p className="text-muted-foreground text-sm">{item.category}</p>
         <p className="font-bold mt-1">₹{item.price.toLocaleString()}</p>
       </div>

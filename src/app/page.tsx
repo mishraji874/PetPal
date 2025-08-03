@@ -37,6 +37,24 @@ const reviews = [
     rating: 4,
     review: 'A great online store for pet supplies. The website is easy to navigate, and the prices are competitive. My dog loves the treats I bought from here.',
   },
+    {
+    name: 'Priya Sharma',
+    avatar: 'https://placehold.co/100x100',
+    rating: 5,
+    review: 'The organic pet shampoo I bought is amazing! It leaves my lab\'s coat so soft and shiny. Plus, it smells wonderful. Will definitely be a repeat customer.',
+  },
+  {
+    name: 'Amit Patel',
+    avatar: 'https://placehold.co/100x100',
+    rating: 4,
+    review: 'Good selection of products and fast delivery to Ahmedabad. The interactive feeder has been great for my beagle. The checkout process was smooth.',
+  },
+  {
+    name: 'Neha Gupta',
+    avatar: 'https://placehold.co/100x100',
+    rating: 5,
+    review: 'I\'m so impressed with the quality of the chew toys. My German Shepherd is a heavy chewer and these toys are actually holding up! Thank you, PetPal India!',
+  },
 ];
 
 

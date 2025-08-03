@@ -26,10 +26,12 @@ export function ProductCard({ product }: ProductCardProps) {
     })
   };
 
+  const productURL = `/products/${product.id}`;
+
   return (
     <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
       <CardHeader className="p-0 relative">
-        <Link href={`/products/${product.id}`} aria-label={product.name}>
+        <Link href={productURL} aria-label={product.name}>
           <div className="aspect-square w-full relative overflow-hidden">
             <Image
               src={product.image}
@@ -44,7 +46,7 @@ export function ProductCard({ product }: ProductCardProps) {
       </CardHeader>
       <CardContent className="p-4 flex-grow">
         <CardTitle className="text-lg font-headline leading-tight mb-2">
-            <Link href={`/products/${product.id}`} className="hover:text-primary transition-colors">
+            <Link href={productURL} className="hover:text-primary transition-colors">
              {product.name}
             </Link>
         </CardTitle>
