@@ -35,7 +35,7 @@ export default function ProductDetailPage() {
   const { addToCart } = useCart();
   const { toast } = useToast();
   
-  const product = products.find((p) => p.slug === slug && p.category.toLowerCase() === (category as string)?.toLowerCase());
+  const product = products.find((p) => p.slug.toLowerCase() === (slug as string)?.toLowerCase() && p.category.toLowerCase() === (category as string)?.toLowerCase());
 
   if (!product) {
     notFound();
