@@ -70,7 +70,7 @@ export default function Home() {
       <section className="relative w-full py-20 md:py-32 lg:py-40 bg-background">
         <div className="container mx-auto px-4 md:px-6 grid lg:grid-cols-2 gap-12 items-center">
           <div className="text-center lg:text-left">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-foreground leading-tight">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline font-bold tracking-tighter text-foreground leading-tight">
               Premium Care for Your Best Friend
             </h1>
             <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0">
@@ -94,10 +94,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full py-16 md:py-24 bg-card border-y">
+      <section className="w-full py-16 md:py-24 bg-secondary/50 border-y">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Shop by Category</h2>
+            <h2 className="text-3xl font-headline font-bold tracking-tight sm:text-4xl">Shop by Category</h2>
             <p className="mt-4 text-muted-foreground text-lg">
                 Find exactly what you're looking for, from daily nutrition to playful toys.
             </p>
@@ -105,10 +105,10 @@ export default function Home() {
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
             {categories.map((category) => (
               <Link href={category.href} key={category.name} className="group">
-                <div className="bg-background rounded-lg p-6 text-center h-full transition-all duration-300 hover:scale-105 hover:shadow-xl flex flex-col items-center justify-center aspect-square">
+                <Card className="bg-background rounded-lg p-6 text-center h-full transition-all duration-300 hover:scale-105 hover:shadow-xl flex flex-col items-center justify-center aspect-square border-2 hover:border-primary">
                   <div className="mb-4 text-primary bg-primary/10 p-4 rounded-full">{category.icon}</div>
-                  <h3 className="text-lg font-semibold">{category.name}</h3>
-                </div>
+                  <h3 className="text-lg font-semibold font-headline">{category.name}</h3>
+                </Card>
               </Link>
             ))}
           </div>
@@ -118,7 +118,7 @@ export default function Home() {
       <section className="w-full py-16 md:py-24">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Featured Products</h2>
+            <h2 className="text-3xl font-headline font-bold tracking-tight sm:text-4xl">Featured Products</h2>
             <p className="mt-4 text-muted-foreground text-lg">
                 Our most popular items, loved by pets and their parents across India.
             </p>
@@ -136,11 +136,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full py-16 md:py-24 bg-card border-y">
+      <section className="w-full py-16 md:py-24 bg-secondary/50 border-y">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid gap-12 md:grid-cols-2 items-center">
             <div className="space-y-4 text-center md:text-left">
-                <h3 className="text-3xl font-bold tracking-tight sm:text-4xl">Quality Care for a Quality Life</h3>
+                <h3 className="text-3xl font-headline font-bold tracking-tight sm:text-4xl">Quality Care for a Quality Life</h3>
                 <p className="text-muted-foreground text-lg">
                     At PetPal India, we're pet lovers just like you. We handpick every item to ensure it meets the highest standards of quality and safety. From nutritious meals to engaging toys, we provide everything you need to keep your pet happy, healthy, and thriving.
                 </p>
@@ -172,7 +172,7 @@ export default function Home() {
       
       <section className="w-full py-16 md:py-24">
         <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-3xl font-bold tracking-tight text-center sm:text-4xl mb-12">Happy Pets, Happy Parents</h2>
+          <h2 className="text-3xl font-headline font-bold tracking-tight text-center sm:text-4xl mb-12">Happy Pets, Happy Parents</h2>
            <Carousel
             opts={{
               align: "start",

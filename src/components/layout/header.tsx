@@ -33,9 +33,13 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 max-w-screen-2xl items-center">
+        <Link href="/" className="flex items-center gap-2 mr-6">
+          <PawPrint className="h-6 w-6 text-primary" />
+          <span className="font-bold font-headline hidden sm:inline-block">PetPal India</span>
+        </Link>
         <Sheet>
             <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden mr-2">
+                <Button variant="ghost" size="icon" className="md:hidden mr-auto">
                     <Menu className="h-6 w-6" />
                     <span className="sr-only">Open Menu</span>
                 </Button>
@@ -44,13 +48,13 @@ export function Header() {
                 <div className="flex flex-col gap-4 py-4">
                      <Link href="/" className="flex items-center gap-2 mb-4">
                         <PawPrint className="h-6 w-6 text-primary" />
-                        <span className="font-bold">PetPal India</span>
+                        <span className="font-bold font-headline">PetPal India</span>
                     </Link>
                     {navLinks.map((link) => (
                         <SheetClose asChild key={link.href}>
                              <Link
                                 href={link.href}
-                                className="transition-colors hover:text-primary"
+                                className="transition-colors text-lg hover:text-primary"
                                 >
                                 {link.label}
                             </Link>
@@ -60,10 +64,6 @@ export function Header() {
             </SheetContent>
         </Sheet>
         
-        <Link href="/" className="flex items-center gap-2 mr-6">
-          <PawPrint className="h-6 w-6 text-primary" />
-          <span className="font-bold hidden sm:inline-block">PetPal India</span>
-        </Link>
 
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
           {navLinks.map((link) => (
@@ -83,7 +83,7 @@ export function Header() {
                 <Input
                     type="search"
                     placeholder="Search products..."
-                    className="w-full rounded-full bg-muted pl-9"
+                    className="w-full rounded-full bg-secondary pl-9"
                 />
             </div>
           

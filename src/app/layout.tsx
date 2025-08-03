@@ -6,6 +6,18 @@ import { Footer } from '@/components/layout/footer';
 import { CartProvider } from '@/context/cart-provider';
 import { Toaster } from "@/components/ui/toaster"
 import { ThemeProvider } from '@/components/theme-provider';
+import { Inter, Poppins } from 'next/font/google';
+
+const fontBody = Inter({ 
+  subsets: ['latin'],
+  variable: '--font-body',
+});
+
+const fontHeadline = Poppins({ 
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  variable: '--font-headline',
+});
 
 export const metadata: Metadata = {
   title: 'PetPal India - Your One-Stop Pet Shop',
@@ -19,12 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-      </head>
-      <body className={cn('min-h-screen bg-background font-body antialiased')}>
+      <body className={cn('min-h-screen bg-background font-body antialiased', fontBody.variable, fontHeadline.variable)}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
