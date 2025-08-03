@@ -1,6 +1,7 @@
 
+
 'use client';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { products, type Product } from '@/lib/products';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -8,7 +9,6 @@ import { Star, ShoppingCart } from 'lucide-react';
 import { useCart } from '@/context/cart-provider';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
-import { useParams } from 'next/navigation';
 
 const mockReviews = [
   {
