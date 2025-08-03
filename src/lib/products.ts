@@ -5,11 +5,19 @@ export type Product = {
   price: number;
   image: string;
   category: 'Food' | 'Toys' | 'Grooming' | 'Health';
+  categorySlug: string;
   rating: number;
   reviews: number;
   data_ai_hint?: string;
   slug: string;
 };
+
+const slugify = (str: string) =>
+  str
+    .toLowerCase()
+    .replace(/ /g, '-')
+    .replace(/[^\w-]+/g, '');
+
 
 export const products: Product[] = [
   {
@@ -21,6 +29,7 @@ export const products: Product[] = [
     image: 'https://placehold.co/400x400',
     data_ai_hint: 'dog food',
     category: 'Food',
+    categorySlug: 'food',
     rating: 4.8,
     reviews: 256,
   },
@@ -33,6 +42,7 @@ export const products: Product[] = [
     image: 'https://placehold.co/400x400',
     data_ai_hint: 'cat toy',
     category: 'Toys',
+    categorySlug: 'toys',
     rating: 4.6,
     reviews: 189,
   },
@@ -45,6 +55,7 @@ export const products: Product[] = [
     image: 'https://placehold.co/400x400',
     data_ai_hint: 'pet shampoo',
     category: 'Grooming',
+    categorySlug: 'grooming',
     rating: 4.9,
     reviews: 312,
   },
@@ -57,6 +68,7 @@ export const products: Product[] = [
     image: 'https://placehold.co/400x400',
     data_ai_hint: 'pet supplements',
     category: 'Health',
+    categorySlug: 'health',
     rating: 4.7,
     reviews: 145,
   },
@@ -69,6 +81,7 @@ export const products: Product[] = [
     image: 'https://placehold.co/400x400',
     data_ai_hint: 'dog toy',
     category: 'Toys',
+    categorySlug: 'toys',
     rating: 4.5,
     reviews: 401,
   },
@@ -81,6 +94,7 @@ export const products: Product[] = [
     image: 'https://placehold.co/400x400',
     data_ai_hint: 'cat food',
     category: 'Food',
+    categorySlug: 'food',
     rating: 4.8,
     reviews: 210,
   },
@@ -93,6 +107,7 @@ export const products: Product[] = [
     image: 'https://placehold.co/400x400',
     data_ai_hint: 'pet grooming',
     category: 'Grooming',
+    categorySlug: 'grooming',
     rating: 4.4,
     reviews: 530,
   },
@@ -105,6 +120,7 @@ export const products: Product[] = [
     image: 'https://placehold.co/400x400',
     data_ai_hint: 'pet calming',
     category: 'Health',
+    categorySlug: 'health',
     rating: 4.6,
     reviews: 98,
   },
