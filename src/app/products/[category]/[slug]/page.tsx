@@ -30,11 +30,12 @@ const mockReviews = [
 ];
 
 export default function ProductDetailPage() {
-  const { slug } = useParams();
+  const params = useParams();
+  const { slug, category } = params;
   const { addToCart } = useCart();
   const { toast } = useToast();
   
-  const product = products.find((p) => p.slug === slug);
+  const product = products.find((p) => p.slug === slug && p.category.toLowerCase() === (category as string)?.toLowerCase());
 
   if (!product) {
     notFound();
