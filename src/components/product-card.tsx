@@ -29,10 +29,10 @@ export function ProductCard({ product }: ProductCardProps) {
   const productURL = `/products/${product.slug}`;
 
   return (
-    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 group border-2 border-border/50 hover:border-primary hover:shadow-lg bg-card">
+    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 group border-2 border-transparent hover:border-primary hover:shadow-xl bg-card">
       <CardHeader className="p-0 relative">
         <Link href={productURL} aria-label={product.name}>
-          <div className="aspect-[4/3] w-full relative overflow-hidden">
+          <div className="aspect-[4/3] w-full relative overflow-hidden rounded-t-lg">
             <Image
               src={product.image}
               alt={product.name}

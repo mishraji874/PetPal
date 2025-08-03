@@ -20,7 +20,7 @@ export function Footer() {
     };
 
   return (
-    <footer className="bg-secondary/50 text-card-foreground border-t">
+    <footer className="bg-card text-card-foreground border-t">
       <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
@@ -65,7 +65,7 @@ export function Footer() {
                     <form className="mt-4" onSubmit={handleSubscribe}>
                         <p className="text-sm text-muted-foreground">Subscribe for deals and updates.</p>
                         <div className="mt-2 flex gap-2">
-                        <Input type="email" name="email" placeholder="Your email" required />
+                        <Input type="email" name="email" placeholder="Your email" required className="bg-background"/>
                         <Button type="submit" size="icon" aria-label="Subscribe">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="m3 3 3 9-3 9 19-9Z"/><path d="M6 12h16"/></svg>
                         </Button>

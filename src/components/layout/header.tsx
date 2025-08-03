@@ -83,7 +83,7 @@ export function Header() {
                 <Input
                     type="search"
                     placeholder="Search products..."
-                    className="w-full rounded-full bg-secondary pl-9"
+                    className="w-full rounded-full bg-muted pl-9"
                 />
             </div>
           

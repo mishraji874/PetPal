@@ -17,7 +17,7 @@ export default function CartPage() {
   if (cartItems.length === 0) {
     return (
       <div className="container mx-auto px-4 md:px-6 py-12 text-center h-[calc(100vh-10rem)] flex flex-col justify-center items-center">
-        <div className="bg-secondary p-6 rounded-full">
+        <div className="bg-muted p-6 rounded-full">
             <Package className="h-16 w-16 text-muted-foreground" />
         </div>
         <h1 className="mt-6 text-3xl font-bold">Your Cart is Empty</h1>
@@ -42,7 +42,7 @@ export default function CartPage() {
           ))}
         </div>
         
-        <Card className="sticky top-24 shadow-lg">
+        <Card className="sticky top-24 shadow-lg bg-card">
           <CardHeader>
             <CardTitle>Order Summary</CardTitle>
           </CardHeader>

@@ -17,7 +17,7 @@ export function CartItem({ item }: CartItemProps) {
   const productURL = `/products/${item.slug}`;
 
   return (
-    <Card className="flex items-center p-4 gap-4">
+    <Card className="flex items-center p-4 gap-4 bg-card">
       <div className="relative h-24 w-24 rounded-md overflow-hidden flex-shrink-0">
         <Image src={item.image} alt={item.name} fill className="object-cover" />
       </div>
@@ -34,7 +34,7 @@ export function CartItem({ item }: CartItemProps) {
           type="number"
           value={item.quantity}
           onChange={(e) => updateQuantity(item.id, parseInt(e.target.value) || 0)}
-          className="h-8 w-14 text-center"
+          className="h-8 w-14 text-center bg-background"
           min="0"
         />
         <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => updateQuantity(item.id, item.quantity + 1)}>

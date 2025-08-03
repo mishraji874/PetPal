@@ -47,7 +47,7 @@ export function CartSheet() {
                         ))}
                         </div>
                     </ScrollArea>
-                    <SheetFooter className="p-6 pt-4 bg-background border-t">
+                    <SheetFooter className="p-6 pt-4 bg-card border-t">
                        <div className="w-full space-y-4">
                             <div className="flex justify-between text-lg font-semibold">
                                 <span>Subtotal</span>

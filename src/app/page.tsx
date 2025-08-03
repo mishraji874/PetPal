@@ -53,7 +53,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
-       <section className="w-full bg-secondary/50">
+       <section className="w-full bg-card">
         <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-8 py-16 md:py-24">
             <div className="flex flex-col items-center md:items-start text-center md:text-left">
                 <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight">
@@ -68,7 +68,7 @@ export default function Home() {
                     </Button>
                 </div>
             </div>
-            <div className="relative w-full h-80 md:h-96 rounded-lg overflow-hidden">
+            <div className="relative w-full h-80 md:h-96 rounded-lg overflow-hidden shadow-lg">
                 <Image
                     src="https://placehold.co/1000x800"
                     alt="Happy pets"
@@ -101,7 +101,7 @@ export default function Home() {
         </div>
       </section>
       
-      <section className="w-full py-16 md:py-24 bg-secondary/50">
+      <section className="w-full py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Featured Products</h2>
@@ -156,7 +156,7 @@ export default function Home() {
         </div>
       </section>
       
-      <section className="w-full py-16 md:py-24 bg-secondary/50">
+      <section className="w-full py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4 md:px-6">
           <h2 className="text-3xl font-bold tracking-tight text-center sm:text-4xl mb-12">Happy Pets, Happy Parents</h2>
            <Carousel
@@ -170,7 +170,7 @@ export default function Home() {
               {reviews.map((review, index) => (
                 <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
                   <div className="p-1 h-full">
-                    <Card className="p-6 h-full flex flex-col justify-between bg-card">
+                    <Card className="p-6 h-full flex flex-col justify-between bg-background">
                        <div>
                          <div className="flex items-center gap-0.5 mb-4">
                             {[...Array(review.rating)].map((_, i) => (
