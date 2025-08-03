@@ -29,7 +29,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const productURL = `/products/${product.slug}`;
 
   return (
-    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 group border-2 border-transparent hover:border-primary hover:shadow-2xl bg-card">
+    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 group border-2 border-border/50 hover:border-primary hover:shadow-lg bg-card">
       <CardHeader className="p-0 relative">
         <Link href={productURL} aria-label={product.name}>
           <div className="aspect-[4/3] w-full relative overflow-hidden">
@@ -45,7 +45,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <Badge variant="secondary" className="absolute top-3 left-3">{product.category}</Badge>
       </CardHeader>
       <CardContent className="p-4 flex-grow flex flex-col">
-        <h3 className="text-base font-headline font-semibold leading-tight mb-2 flex-grow">
+        <h3 className="text-base font-bold leading-tight mb-2 flex-grow">
             <Link href={productURL} className="hover:text-primary transition-colors">
              {product.name}
             </Link>
@@ -59,7 +59,7 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
       </CardContent>
       <CardFooter className="p-4 flex items-center justify-between">
-        <p className="text-xl font-bold font-headline text-primary">₹{product.price.toLocaleString()}</p>
+        <p className="text-xl font-bold text-primary">₹{product.price.toLocaleString()}</p>
         <Button size="sm" onClick={handleAddToCart} aria-label="Add to cart">
           <ShoppingCart className="mr-2 h-4 w-4" />
           Add

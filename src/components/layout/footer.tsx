@@ -26,7 +26,7 @@ export function Footer() {
             <div className="lg:col-span-4">
                 <Link href="/" className="flex items-center gap-2">
                     <PawPrint className="h-6 w-6 text-primary" />
-                    <span className="font-bold font-headline text-lg">PetPal India</span>
+                    <span className="font-bold text-lg">PetPal India</span>
                 </Link>
                 <p className="mt-4 text-sm text-muted-foreground max-w-xs">
                     Your one-stop shop for everything your pet needs to live a happy and healthy life.
@@ -35,7 +35,7 @@ export function Footer() {
           
             <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
                 <div>
-                  <p className="font-semibold font-headline">Shop</p>
+                  <p className="font-semibold">Shop</p>
                   <nav className="mt-4 flex flex-col space-y-2 text-sm text-muted-foreground">
                     <Link href="/category/food" className="hover:text-primary transition-colors">Food</Link>
                     <Link href="/category/toys" className="hover:text-primary transition-colors">Toys</Link>
@@ -45,7 +45,7 @@ export function Footer() {
                   </nav>
                 </div>
                 <div>
-                  <p className="font-semibold font-headline">About</p>
+                  <p className="font-semibold">About</p>
                   <nav className="mt-4 flex flex-col space-y-2 text-sm text-muted-foreground">
                     <Link href="/about" className="hover:text-primary transition-colors">Our Story</Link>
                     <Link href="/contact" className="hover:text-primary transition-colors">Contact</Link>
@@ -53,7 +53,7 @@ export function Footer() {
                   </nav>
                 </div>
                 <div>
-                  <p className="font-semibold font-headline">Support</p>
+                  <p className="font-semibold">Support</p>
                   <nav className="mt-4 flex flex-col space-y-2 text-sm text-muted-foreground">
                     <Link href="/shipping" className="hover:text-primary transition-colors">Shipping & Returns</Link>
                     <Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>
@@ -61,7 +61,7 @@ export function Footer() {
                   </nav>
                 </div>
                  <div>
-                    <p className="font-semibold font-headline">Stay in touch</p>
+                    <p className="font-semibold">Stay in touch</p>
                     <form className="mt-4" onSubmit={handleSubscribe}>
                         <p className="text-sm text-muted-foreground">Subscribe for deals and updates.</p>
                         <div className="mt-2 flex gap-2">

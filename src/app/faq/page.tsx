@@ -33,7 +33,7 @@ export default function FaqPage() {
     <div className="container mx-auto px-4 md:px-6 py-16">
        <section className="text-center">
         <HelpCircle className="mx-auto h-16 w-16 text-primary" />
-        <h1 className="mt-4 text-4xl md:text-5xl font-bold font-headline">Frequently Asked Questions</h1>
+        <h1 className="mt-4 text-4xl md:text-5xl font-bold">Frequently Asked Questions</h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
           Have a question? We're here to help. If you don't find your answer here, feel free to contact us.
         </p>

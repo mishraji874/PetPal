@@ -28,7 +28,7 @@ export default function CheckoutPage() {
   if (cartItems.length === 0) {
     return (
         <div className="container mx-auto px-4 md:px-6 py-12 flex flex-col items-center justify-center text-center h-[60vh]">
-            <h1 className="text-3xl font-bold font-headline">Your Cart is Empty</h1>
+            <h1 className="text-3xl font-bold">Your Cart is Empty</h1>
             <p className="text-muted-foreground mt-2">You can't proceed to checkout with an empty cart.</p>
             <Button asChild className="mt-4"><Link href="/">Go Shopping</Link></Button>
         </div>
@@ -37,7 +37,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="container mx-auto px-4 md:px-6 py-12">
-      <h1 className="text-3xl md:text-4xl font-bold font-headline mb-8 text-center">Checkout</h1>
+      <h1 className="text-3xl md:text-4xl font-bold mb-8 text-center">Checkout</h1>
       <div className="grid lg:grid-cols-[1fr_0.75fr] gap-12 items-start">
         <div className="space-y-8">
           <Card>

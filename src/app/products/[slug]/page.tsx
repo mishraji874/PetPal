@@ -1,15 +1,12 @@
-'use client';
 import { notFound } from 'next/navigation';
 import { products, type Product } from '@/lib/products';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Star, ShoppingCart, Plus, Minus, ChevronRight } from 'lucide-react';
-import { useCart } from '@/context/cart-provider';
-import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
-import { useState } from 'react';
 import Link from 'next/link';
 import { ProductCard } from '@/components/product-card';
+import { AddToCartButton } from './add-to-cart-button';
 
 const mockReviews = [
   {
@@ -34,9 +31,6 @@ const mockReviews = [
 
 export default function ProductDetailPage({ params }: { params: { slug: string } }) {
   const { slug } = params;
-  const { addToCart } = useCart();
-  const { toast } = useToast();
-  const [quantity, setQuantity] = useState(1);
   
   const decodedSlug = decodeURIComponent(slug);
   const product = products.find((p) => p.slug.toLowerCase() === decodedSlug.toLowerCase());
@@ -46,15 +40,6 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
   }
   
   const relatedProducts = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
-
-  const handleAddToCart = () => {
-    addToCart(product, quantity);
-    toast({
-      title: "Added to cart",
-      description: `${quantity} x ${product.name} has been added.`,
-    })
-    setQuantity(1);
-  };
 
   return (
     <div className="container mx-auto px-4 md:px-6 py-12 md:py-16">
@@ -66,7 +51,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
             <span className="text-foreground">{product.name}</span>
         </div>
       <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-        <div className="relative aspect-square rounded-lg overflow-hidden shadow-lg bg-card">
+        <div className="relative aspect-square rounded-lg overflow-hidden shadow-lg bg-card border">
           <Image
             src={product.image}
             alt={product.name}
@@ -93,21 +78,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
           
           <div className="text-4xl font-bold text-primary mb-6">₹{product.price.toLocaleString()}</div>
           
-           <div className="flex items-center gap-4 mb-6">
-                <div className="flex items-center gap-2">
-                    <Button variant="outline" size="icon" className="h-10 w-10" onClick={() => setQuantity(q => Math.max(1, q - 1))}>
-                        <Minus className="h-4 w-4"/>
-                    </Button>
-                    <span className="text-xl font-bold w-12 text-center">{quantity}</span>
-                    <Button variant="outline" size="icon" className="h-10 w-10" onClick={() => setQuantity(q => q + 1)}>
-                        <Plus className="h-4 w-4"/>
-                    </Button>
-                </div>
-                <Button size="lg" onClick={handleAddToCart} className="flex-1">
-                    <ShoppingCart className="mr-2" />
-                    Add to Cart
-                </Button>
-            </div>
+           <AddToCartButton product={product} />
         </div>
       </div>
       
@@ -134,8 +105,8 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
        <div className="mt-16 md:mt-24">
         <h2 className="text-2xl font-bold mb-6">You Might Also Like</h2>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {relatedProducts.map((product) => (
-              <ProductCard key={product.slug} product={product} />
+            {relatedProducts.map((p) => (
+              <ProductCard key={p.slug} product={p} />
             ))}
           </div>
       </div>

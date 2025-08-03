@@ -8,7 +8,7 @@ import { PawPrint } from "lucide-react";
 export default function LoginPage() {
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-8rem)] bg-background px-4 py-12">
-      <Card className="mx-auto max-w-sm w-full shadow-xl">
+      <Card className="mx-auto max-w-sm w-full shadow-xl border">
         <CardHeader className="text-center">
             <Link href="/" className="inline-block mx-auto mb-4">
                 <PawPrint className="h-12 w-12 text-primary" />

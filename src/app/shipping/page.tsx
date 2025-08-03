@@ -5,7 +5,7 @@ export default function ShippingPage() {
     <div className="container mx-auto px-4 md:px-6 py-16">
       <header className="text-center mb-12">
         <Truck className="mx-auto h-16 w-16 text-primary" />
-        <h1 className="mt-4 text-4xl md:text-5xl font-bold font-headline">Shipping & Returns</h1>
+        <h1 className="mt-4 text-4xl md:text-5xl font-bold">Shipping & Returns</h1>
         <p className="mt-4 text-lg text-muted-foreground">
           Everything you need to know about how we get our pawsome products to you.
         </p>
@@ -13,10 +13,10 @@ export default function ShippingPage() {
 
       <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
         {/* Shipping Section */}
-        <div className="bg-card p-8 rounded-lg shadow-lg">
+        <div className="bg-card p-8 rounded-lg shadow-lg border">
           <div className="flex items-center gap-4 mb-4">
             <Package className="h-8 w-8 text-primary" />
-            <h2 className="text-2xl font-bold font-headline">Shipping Policy</h2>
+            <h2 className="text-2xl font-bold">Shipping Policy</h2>
           </div>
           <div className="space-y-4 text-muted-foreground">
             <p>We're excited to get your order to you! We offer shipping across India.</p>
@@ -37,10 +37,10 @@ export default function ShippingPage() {
         </div>
 
         {/* Returns Section */}
-        <div className="bg-card p-8 rounded-lg shadow-lg">
+        <div className="bg-card p-8 rounded-lg shadow-lg border">
           <div className="flex items-center gap-4 mb-4">
             <RotateCw className="h-8 w-8 text-primary" />
-            <h2 className="text-2xl font-bold font-headline">Return & Exchange Policy</h2>
+            <h2 className="text-2xl font-bold">Return & Exchange Policy</h2>
           </div>
           <div className="space-y-4 text-muted-foreground">
             <p>We want you and your pet to be completely satisfied. If something isn't right, we're here to help.</p>

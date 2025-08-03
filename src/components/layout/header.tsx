@@ -35,7 +35,7 @@ export function Header() {
       <div className="container flex h-16 max-w-screen-2xl items-center">
         <Link href="/" className="flex items-center gap-2 mr-6">
           <PawPrint className="h-6 w-6 text-primary" />
-          <span className="font-bold font-headline hidden sm:inline-block">PetPal India</span>
+          <span className="font-bold hidden sm:inline-block">PetPal India</span>
         </Link>
         <Sheet>
             <SheetTrigger asChild>
@@ -48,7 +48,7 @@ export function Header() {
                 <div className="flex flex-col gap-4 py-4">
                      <Link href="/" className="flex items-center gap-2 mb-4">
                         <PawPrint className="h-6 w-6 text-primary" />
-                        <span className="font-bold font-headline">PetPal India</span>
+                        <span className="font-bold">PetPal India</span>
                     </Link>
                     {navLinks.map((link) => (
                         <SheetClose asChild key={link.href}>

@@ -6,7 +6,7 @@ export default function TermsOfServicePage() {
       <div className="max-w-4xl mx-auto">
         <header className="text-center mb-12">
           <FileText className="mx-auto h-16 w-16 text-primary" />
-          <h1 className="mt-4 text-4xl md:text-5xl font-bold font-headline">Terms of Service</h1>
+          <h1 className="mt-4 text-4xl md:text-5xl font-bold">Terms of Service</h1>
           <p className="mt-4 text-lg text-muted-foreground">
             Please read these terms and conditions carefully before using our service.
           </p>

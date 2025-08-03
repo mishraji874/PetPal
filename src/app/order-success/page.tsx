@@ -6,10 +6,10 @@ import { CheckCircle } from "lucide-react"
 export default function OrderSuccessPage() {
   return (
     <div className="container mx-auto px-4 md:px-6 py-12 flex items-center justify-center min-h-[70vh]">
-      <Card className="w-full max-w-md text-center">
+      <Card className="w-full max-w-md text-center border">
         <CardHeader>
           <CheckCircle className="mx-auto h-16 w-16 text-green-500" />
-          <CardTitle className="text-3xl font-headline mt-4">Order Placed Successfully!</CardTitle>
+          <CardTitle className="text-3xl mt-4">Order Placed Successfully!</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-muted-foreground">

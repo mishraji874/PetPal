@@ -21,7 +21,7 @@ export default function ContactPage() {
   return (
     <div className="container mx-auto px-4 md:px-6 py-16">
       <section className="text-center">
-        <h1 className="text-4xl md:text-5xl font-bold font-headline">Get in Touch</h1>
+        <h1 className="text-4xl md:text-5xl font-bold">Get in Touch</h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
           Have questions about our products, an order, or just want to say hi? We'd love to hear from you!
         </p>
@@ -29,8 +29,8 @@ export default function ContactPage() {
 
       <section className="mt-16 grid md:grid-cols-2 gap-12">
         {/* Contact Form */}
-        <div className="bg-card p-8 rounded-lg shadow-lg">
-          <h2 className="text-2xl font-bold font-headline mb-6">Send us a Message</h2>
+        <div className="bg-card p-8 rounded-lg shadow-lg border">
+          <h2 className="text-2xl font-bold mb-6">Send us a Message</h2>
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid sm:grid-cols-2 gap-4">
                  <div className="space-y-2">

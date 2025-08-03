@@ -21,7 +21,7 @@ export default function AccountPage() {
         <div className="container mx-auto px-4 md:px-6 py-12">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8">
                 <div>
-                    <h1 className="text-3xl md:text-4xl font-bold font-headline">My Account</h1>
+                    <h1 className="text-3xl md:text-4xl font-bold">My Account</h1>
                     <p className="text-muted-foreground">Manage your orders, addresses, and personal details.</p>
                 </div>
                 <Button variant="outline"><LogOut className="mr-2 h-4 w-4"/> Logout</Button>

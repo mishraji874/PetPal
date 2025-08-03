@@ -44,20 +44,6 @@ const reviews = [
         rating: 4,
         review: 'A great online store for pet supplies. The website is easy to navigate, and the prices are competitive. My dog loves the treats I bought from here.',
       },
-      {
-        name: 'Amit Patel',
-        location: 'Ahmedabad',
-        avatar: 'https://placehold.co/100x100',
-        rating: 4,
-        review: 'Good selection of products and fast delivery. The interactive feeder has been great for my beagle. The checkout process was smooth.',
-      },
-      {
-        name: 'Neha Gupta',
-        location: 'Pune',
-        avatar: 'https://placehold.co/100x100',
-        rating: 5,
-        review: 'I\'m so impressed with the quality of the chew toys. My German Shepherd is a heavy chewer and these toys are actually holding up! Thank you, PetPal!',
-      },
 ];
 
 
@@ -67,36 +53,37 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
-      <section className="relative w-full h-[60vh] md:h-[70vh] flex items-center justify-center text-center text-white overflow-hidden">
-        <div className="absolute inset-0 w-full h-full">
-            <Image
-                src="https://placehold.co/1920x1080"
-                alt="A happy pet"
-                data-ai-hint="happy pet"
-                fill
-                className="object-cover"
-            />
-            <div className="absolute inset-0 bg-black/50"></div>
-        </div>
-        <div className="relative z-10 container mx-auto px-4 md:px-6">
-            <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tight leading-tight drop-shadow-lg">
-              Everything Your Pet Deserves
-            </h1>
-            <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto drop-shadow-md">
-              From premium nutrition to the most playful toys, discover everything your best friend needs for a happy, healthy life.
-            </p>
-            <div className="mt-8">
-              <Button size="lg" asChild>
-                <Link href="/category/deals">Shop All Products</Link>
-              </Button>
+       <section className="w-full bg-secondary/50">
+        <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-8 py-16 md:py-24">
+            <div className="flex flex-col items-center md:items-start text-center md:text-left">
+                <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight">
+                    Everything Your Pet Deserves
+                </h1>
+                <p className="mt-4 text-lg md:text-xl max-w-2xl text-muted-foreground">
+                    From premium nutrition to the most playful toys, discover everything your best friend needs for a happy, healthy life.
+                </p>
+                <div className="mt-8">
+                    <Button size="lg" asChild>
+                        <Link href="/category/deals">Shop All Products</Link>
+                    </Button>
+                </div>
+            </div>
+            <div className="relative w-full h-80 md:h-96 rounded-lg overflow-hidden">
+                <Image
+                    src="https://placehold.co/1000x800"
+                    alt="Happy pets"
+                    data-ai-hint="happy pets"
+                    fill
+                    className="object-cover"
+                />
             </div>
         </div>
-      </section>
+    </section>
 
-      <section className="w-full py-16 md:py-24 bg-secondary/50 border-y">
+      <section className="w-full py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="text-3xl font-headline font-bold tracking-tight sm:text-4xl">Shop by Category</h2>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Shop by Category</h2>
             <p className="mt-4 text-muted-foreground text-lg">
                 Find exactly what you're looking for, from daily nutrition to playful toys.
             </p>
@@ -104,9 +91,9 @@ export default function Home() {
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
             {categories.map((category) => (
               <Link href={category.href} key={category.name} className="group">
-                <Card className="bg-background rounded-lg p-6 text-center h-full transition-all duration-300 hover:scale-105 hover:shadow-xl flex flex-col items-center justify-center aspect-square border-2 hover:border-primary">
+                <Card className="bg-card rounded-lg p-6 text-center h-full transition-all duration-300 hover:scale-105 hover:shadow-xl flex flex-col items-center justify-center aspect-square border-2 border-transparent hover:border-primary">
                   <div className="mb-4 text-primary bg-primary/10 p-4 rounded-full">{category.icon}</div>
-                  <h3 className="text-lg font-semibold font-headline">{category.name}</h3>
+                  <h3 className="text-lg font-semibold">{category.name}</h3>
                 </Card>
               </Link>
             ))}
@@ -114,10 +101,10 @@ export default function Home() {
         </div>
       </section>
       
-      <section className="w-full py-16 md:py-24">
+      <section className="w-full py-16 md:py-24 bg-secondary/50">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="text-3xl font-headline font-bold tracking-tight sm:text-4xl">Featured Products</h2>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Featured Products</h2>
             <p className="mt-4 text-muted-foreground text-lg">
                 Our most popular items, loved by pets and their parents across India.
             </p>
@@ -135,15 +122,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full py-16 md:py-24 bg-secondary/50 border-y">
+      <section className="w-full py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid gap-12 md:grid-cols-2 items-center">
             <div className="space-y-4 text-center md:text-left">
-                <h3 className="text-3xl font-headline font-bold tracking-tight sm:text-4xl">Quality Care for a Quality Life</h3>
+                <h3 className="text-3xl font-bold tracking-tight sm:text-4xl">Quality Care for a Quality Life</h3>
                 <p className="text-muted-foreground text-lg">
                     At PetPal India, we're pet lovers just like you. We handpick every item to ensure it meets the highest standards of quality and safety. From nutritious meals to engaging toys, we provide everything you need to keep your pet happy, healthy, and thriving.
                 </p>
-                <div className="flex gap-4 justify-center md:justify-start">
+                <div className="flex gap-4 justify-center md:justify-start pt-2">
                     <div className="flex items-center gap-2">
                         <Sparkles className="w-5 h-5 text-primary" />
                         <span>Top-rated Products</span>
@@ -169,9 +156,9 @@ export default function Home() {
         </div>
       </section>
       
-      <section className="w-full py-16 md:py-24">
+      <section className="w-full py-16 md:py-24 bg-secondary/50">
         <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-3xl font-headline font-bold tracking-tight text-center sm:text-4xl mb-12">Happy Pets, Happy Parents</h2>
+          <h2 className="text-3xl font-bold tracking-tight text-center sm:text-4xl mb-12">Happy Pets, Happy Parents</h2>
            <Carousel
             opts={{
               align: "start",

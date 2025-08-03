@@ -6,7 +6,7 @@ export default function PrivacyPolicyPage() {
       <div className="max-w-4xl mx-auto">
         <header className="text-center mb-12">
           <ShieldCheck className="mx-auto h-16 w-16 text-primary" />
-          <h1 className="mt-4 text-4xl md:text-5xl font-bold font-headline">Privacy Policy</h1>
+          <h1 className="mt-4 text-4xl md:text-5xl font-bold">Privacy Policy</h1>
           <p className="mt-4 text-lg text-muted-foreground">
             Your privacy is important to us. Last updated: October 26, 2023
           </p>

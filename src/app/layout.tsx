@@ -6,17 +6,12 @@ import { Footer } from '@/components/layout/footer';
 import { CartProvider } from '@/context/cart-provider';
 import { Toaster } from "@/components/ui/toaster"
 import { ThemeProvider } from '@/components/theme-provider';
-import { Inter, Poppins } from 'next/font/google';
+import { PT_Sans } from 'next/font/google';
 
-const fontBody = Inter({ 
+const fontBody = PT_Sans({ 
   subsets: ['latin'],
+  weight: ['400', '700'],
   variable: '--font-body',
-});
-
-const fontHeadline = Poppins({ 
-  subsets: ['latin'],
-  weight: ['600', '700'],
-  variable: '--font-headline',
 });
 
 export const metadata: Metadata = {
@@ -31,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={cn('min-h-screen bg-background font-body antialiased', fontBody.variable, fontHeadline.variable)}>
+      <body className={cn('min-h-screen bg-background font-body antialiased', fontBody.variable)}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
