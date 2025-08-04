@@ -31,14 +31,14 @@ const mockReviews = [
 
 type ProductDetailPageProps = {
   params: {
-    productId: string;
+    slug: string;
   };
 };
 
 export default function ProductDetailPage({ params }: ProductDetailPageProps) {
-  const { productId } = params;
+  const { slug } = params;
 
-  const product = products.find((p) => p.id === productId);
+  const product = products.find((p) => p.slug === slug);
 
   if (!product) {
     notFound();
