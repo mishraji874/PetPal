@@ -4,9 +4,7 @@ import { ProductCard } from '@/components/product-card';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Search, PawPrint } from 'lucide-react';
-import dbConnect from '@/lib/mongodb';
-import ProductModel from '@/models/Product';
-import { Product } from '@/lib/products';
+import { products as staticProducts, Product } from '@/lib/products';
 
 type CategoryPageProps = {
   params: {
@@ -14,11 +12,26 @@ type CategoryPageProps = {
   };
 };
 
-async function getProducts(categorySlug: string) {
-    await dbConnect();
+async function getProducts(categorySlug: string): Promise<Product[]> {
     const query = categorySlug !== 'deals' ? { categorySlug: categorySlug } : {};
-    const products = await ProductModel.find(query).lean();
-    return JSON.parse(JSON.stringify(products)) as Product[];
+    
+    if (!process.env.MONGODB_URI) {
+        console.log('MONGODB_URI not found, using static products for category.');
+        if (categorySlug === 'deals') return staticProducts;
+        return staticProducts.filter(p => p.categorySlug === categorySlug);
+    }
+
+    try {
+        const dbConnect = (await import("@/lib/mongodb")).default;
+        const ProductModel = (await import("@/models/Product")).default;
+        await dbConnect();
+        const products = await ProductModel.find(query).lean();
+        return JSON.parse(JSON.stringify(products)) as Product[];
+    } catch (error) {
+        console.error("Failed to fetch category products from DB, falling back to static data.", error);
+        if (categorySlug === 'deals') return staticProducts;
+        return staticProducts.filter(p => p.categorySlug === categorySlug);
+    }
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {

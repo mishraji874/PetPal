@@ -7,9 +7,8 @@ import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import dbConnect from "@/lib/mongodb";
-import ProductModel from "@/models/Product";
-import { Product } from "@/lib/products";
+import type { Product } from "@/lib/products";
+import { products as staticProducts } from "@/lib/products";
 
 const categories = [
   { name: 'Food', href: '/category/food', icon: <PawPrint className="h-8 w-8" /> },
@@ -49,10 +48,21 @@ const reviews = [
       },
 ];
 
-async function getProducts(query: any, limit: number = 0) {
-  await dbConnect();
-  const products = await ProductModel.find(query).limit(limit).lean();
-  return JSON.parse(JSON.stringify(products)) as Product[];
+async function getProducts(query: any, limit: number = 0): Promise<Product[]> {
+    if (!process.env.MONGODB_URI) {
+        console.log('MONGODB_URI not found, using static products.');
+        return staticProducts.slice(0, limit > 0 ? limit : staticProducts.length);
+    }
+    try {
+        const dbConnect = (await import("@/lib/mongodb")).default;
+        const ProductModel = (await import("@/models/Product")).default;
+        await dbConnect();
+        const products = await ProductModel.find(query).limit(limit).lean();
+        return JSON.parse(JSON.stringify(products)) as Product[];
+    } catch (error) {
+        console.error("Failed to fetch products from DB, falling back to static data.", error);
+        return staticProducts.slice(0, limit > 0 ? limit : staticProducts.length);
+    }
 }
 
 export default async function Home() {

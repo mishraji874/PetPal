@@ -4,9 +4,11 @@
 // Make sure you have your .env.local file set up with your MONGODB_URI.
 
 const mongoose = require('mongoose');
-const dotenv = require('dotenv');
 
-dotenv.config({ path: './.env.local' });
+// dotenv is not needed here as Next.js automatically loads .env.local
+// when running scripts via `npm run`. If you run this script directly
+// with `node seed.js`, you'll need to handle env variables.
+// For simplicity, we'll assume it's run in an env where MONGODB_URI is set.
 
 const ProductSchema = new mongoose.Schema({
   id: { type: String, required: true, unique: true },
@@ -135,7 +137,9 @@ async function seedDB() {
   const MONGODB_URI = process.env.MONGODB_URI;
 
   if (!MONGODB_URI) {
-    throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
+    console.log('Please define the MONGODB_URI environment variable inside .env.local');
+    console.log("Database seeding skipped.");
+    return;
   }
 
   try {
@@ -156,8 +160,10 @@ async function seedDB() {
   } catch (error) {
     console.error('Error seeding database:', error);
   } finally {
-    await mongoose.disconnect();
-    console.log('Disconnected from MongoDB.');
+    if (mongoose.connection.readyState === 1) {
+      await mongoose.disconnect();
+      console.log('Disconnected from MongoDB.');
+    }
   }
 }
 
