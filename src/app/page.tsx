@@ -9,6 +9,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { Product } from "@/lib/products";
 import { products as staticProducts } from "@/lib/products";
+import { supabase } from "@/lib/supabase-client";
 
 const categories = [
   { name: 'Food', href: '/category/food', icon: <PawPrint className="h-8 w-8" /> },
@@ -48,25 +49,27 @@ const reviews = [
       },
 ];
 
-async function getProducts(query: any, limit: number = 0): Promise<Product[]> {
-    if (!process.env.MONGODB_URI) {
-        console.log('MONGODB_URI not found, using static products.');
+async function getProducts(limit: number = 0): Promise<Product[]> {
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+        console.log('Supabase URL not found, using static products.');
         return staticProducts.slice(0, limit > 0 ? limit : staticProducts.length);
     }
     try {
-        const dbConnect = (await import("@/lib/mongodb")).default;
-        const ProductModel = (await import("@/models/Product")).default;
-        await dbConnect();
-        const products = await ProductModel.find(query).limit(limit).lean();
-        return JSON.parse(JSON.stringify(products)) as Product[];
+        let query = supabase.from('products').select('*');
+        if (limit > 0) {
+            query = query.limit(limit);
+        }
+        const { data, error } = await query;
+        if (error) throw error;
+        return data as Product[];
     } catch (error) {
-        console.error("Failed to fetch products from DB, falling back to static data.", error);
+        console.error("Failed to fetch products from Supabase, falling back to static data.", error);
         return staticProducts.slice(0, limit > 0 ? limit : staticProducts.length);
     }
 }
 
 export default async function Home() {
-  const featuredProducts = await getProducts({}, 4);
+  const featuredProducts = await getProducts(4);
   
   return (
     <div className="flex flex-col">

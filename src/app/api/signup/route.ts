@@ -1,41 +1,38 @@
 
+import { supabase } from '@/lib/supabase-client';
 import { NextRequest, NextResponse } from 'next/server';
-import dbConnect from '@/lib/mongodb';
-import User from '@/models/User';
-import bcrypt from 'bcryptjs';
 
 export async function POST(req: NextRequest) {
-  await dbConnect();
-
   try {
     const { firstName, lastName, email, password } = await req.json();
 
-    // Check if user already exists
-    const existingUser = await User.findOne({ email });
-    if (existingUser) {
-      return NextResponse.json(
-        { message: 'User with this email already exists.' },
-        { status: 409 }
-      );
-    }
-
-    // Hash the password
-    const hashedPassword = await bcrypt.hash(password, 10);
-
-    // Create a new user
-    const newUser = new User({
-      firstName,
-      lastName,
+    const { data, error } = await supabase.auth.signUp({
       email,
-      password: hashedPassword,
+      password,
+      options: {
+        data: {
+          first_name: firstName,
+          last_name: lastName,
+        },
+      },
     });
 
-    await newUser.save();
+    if (error) {
+      return NextResponse.json({ message: error.message }, { status: error.status || 500 });
+    }
 
-    return NextResponse.json(
-      { message: 'User created successfully.' },
-      { status: 201 }
-    );
+    // Supabase handles email verification flow, so we just return success here
+    // if the user object was created, even if email is not yet verified.
+    if (data.user) {
+         return NextResponse.json(
+            { message: 'User created successfully. Please check your email to verify your account.' },
+            { status: 201 }
+         );
+    }
+   
+    // Fallback for unexpected cases
+    return NextResponse.json({ message: 'An unexpected error occurred.' }, { status: 500 });
+
   } catch (error: any) {
     return NextResponse.json({ message: error.message }, { status: 500 });
   }

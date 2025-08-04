@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { ProductCard } from '@/components/product-card';
 import { AddToCartButton } from './add-to-cart-button';
 import { products as staticProducts, Product } from "@/lib/products";
+import { supabase } from '@/lib/supabase-client';
 
 const mockReviews = [
   {
@@ -36,36 +37,40 @@ type ProductDetailPageProps = {
 };
 
 async function getProduct(slug: string): Promise<Product | null> {
-    if (!process.env.MONGODB_URI) {
-        console.log('MONGODB_URI not found, using static product.');
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+        console.log('Supabase URL not found, using static product.');
         return staticProducts.find(p => p.slug === slug) || null;
     }
     try {
-      const dbConnect = (await import("@/lib/mongodb")).default;
-      const ProductModel = (await import("@/models/Product")).default;
-      await dbConnect();
-      const product = await ProductModel.findOne({ slug: slug }).lean();
-      if (!product) return null;
-      return JSON.parse(JSON.stringify(product)) as Product;
+      const { data, error } = await supabase
+        .from('products')
+        .select('*')
+        .eq('slug', slug)
+        .single();
+      if (error) throw error;
+      return data as Product;
     } catch (error) {
-        console.error("Failed to fetch product from DB, falling back to static data.", error);
+        console.error("Failed to fetch product from Supabase, falling back to static data.", error);
         return staticProducts.find(p => p.slug === slug) || null;
     }
 }
 
 async function getRelatedProducts(category: string, currentProductId: string): Promise<Product[]> {
-    if (!process.env.MONGODB_URI) {
-        console.log('MONGODB_URI not found, using static related products.');
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+        console.log('Supabase URL not found, using static related products.');
         return staticProducts.filter(p => p.category === category && p.id !== currentProductId).slice(0, 4);
     }
     try {
-        const dbConnect = (await import("@/lib/mongodb")).default;
-        const ProductModel = (await import("@/models/Product")).default;
-        await dbConnect();
-        const products = await ProductModel.find({ category: category, _id: { $ne: currentProductId } }).limit(4).lean();
-        return JSON.parse(JSON.stringify(products)) as Product[];
+        const { data, error } = await supabase
+            .from('products')
+            .select('*')
+            .eq('category', category)
+            .neq('id', currentProductId)
+            .limit(4);
+        if (error) throw error;
+        return data as Product[];
     } catch (error) {
-        console.error("Failed to fetch related products from DB, falling back to static data.", error);
+        console.error("Failed to fetch related products from Supabase, falling back to static data.", error);
         return staticProducts.filter(p => p.category === category && p.id !== currentProductId).slice(0, 4);
     }
 }
@@ -80,7 +85,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
     notFound();
   }
 
-  const relatedProducts = await getRelatedProducts(product.category, (product as any)._id || product.id);
+  const relatedProducts = await getRelatedProducts(product.category, product.id);
 
   return (
     <div className="container mx-auto px-4 md:px-6 py-12 md:py-16">
