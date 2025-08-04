@@ -33,28 +33,24 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 max-w-screen-2xl items-center">
-        <Link href="/" className="flex items-center gap-2 mr-6">
-          <PawPrint className="h-6 w-6 text-primary" />
+        <Link href="/" className="mr-6 flex items-center space-x-2">
+          <PawPrint className="h-6 w-6" />
           <span className="font-bold hidden sm:inline-block">PetPal India</span>
         </Link>
         <Sheet>
             <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden mr-auto">
+                <Button variant="ghost" className="md:hidden">
                     <Menu className="h-6 w-6" />
                     <span className="sr-only">Open Menu</span>
                 </Button>
             </SheetTrigger>
             <SheetContent side="left">
                 <div className="flex flex-col gap-4 py-4">
-                     <Link href="/" className="flex items-center gap-2 mb-4">
-                        <PawPrint className="h-6 w-6 text-primary" />
-                        <span className="font-bold">PetPal India</span>
-                    </Link>
                     {navLinks.map((link) => (
                         <SheetClose asChild key={link.href}>
                              <Link
                                 href={link.href}
-                                className="transition-colors text-lg hover:text-primary"
+                                className="transition-colors hover:text-foreground"
                                 >
                                 {link.label}
                             </Link>
@@ -70,7 +66,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="transition-colors hover:text-primary"
+              className="transition-colors hover:text-foreground text-muted-foreground"
             >
               {link.label}
             </Link>
@@ -78,12 +74,12 @@ export function Header() {
         </nav>
 
         <div className="flex flex-1 items-center justify-end gap-2">
-            <div className="relative flex-1 max-w-xs ml-auto hidden sm:block">
+            <div className="relative flex-1 ml-auto max-w-xs">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                     type="search"
                     placeholder="Search products..."
-                    className="w-full rounded-full bg-muted pl-9"
+                    className="w-full rounded-lg bg-background pl-9"
                 />
             </div>
           
@@ -92,7 +88,7 @@ export function Header() {
                 <Button variant="ghost" size="icon" className="relative">
                     <ShoppingCart className="h-5 w-5" />
                     {totalQuantity > 0 && (
-                        <Badge variant="destructive" className="absolute -right-1 -top-1 h-5 w-5 text-xs justify-center rounded-full p-0">
+                        <Badge variant="destructive" className="absolute -right-2 -top-2 h-6 w-6 justify-center rounded-full">
                         {totalQuantity}
                         </Badge>
                     )}

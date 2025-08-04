@@ -16,8 +16,10 @@ export type Product = {
 const slugify = (str: string) =>
   str
     .toLowerCase()
-    .replace(/ /g, '-')
-    .replace(/[^\w-]+/g, '');
+    .trim()
+    .replace(/\s+/g, '-')      // Replace spaces with hyphens
+    .replace(/[^\w\-]+/g, '')  // Remove non-word characters
+    .replace(/\-\-+/g, '-');   // Replace multiple hyphens with one
 
 
 export const products: Product[] = [

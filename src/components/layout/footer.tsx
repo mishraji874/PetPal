@@ -28,7 +28,7 @@ export function Footer() {
                     <PawPrint className="h-6 w-6 text-primary" />
                     <span className="font-bold text-lg">PetPal India</span>
                 </Link>
-                <p className="mt-4 text-sm text-muted-foreground max-w-xs">
+                <p className="mt-4 text-sm text-muted-foreground">
                     Your one-stop shop for everything your pet needs to live a happy and healthy life.
                 </p>
             </div>
@@ -65,7 +65,7 @@ export function Footer() {
                     <form className="mt-4" onSubmit={handleSubscribe}>
                         <p className="text-sm text-muted-foreground">Subscribe for deals and updates.</p>
                         <div className="mt-2 flex gap-2">
-                        <Input type="email" name="email" placeholder="Your email" required className="bg-background"/>
+                        <Input type="email" name="email" placeholder="Your email" required />
                         <Button type="submit" size="icon" aria-label="Subscribe">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="m3 3 3 9-3 9 19-9Z"/><path d="M6 12h16"/></svg>
                         </Button>

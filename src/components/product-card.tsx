@@ -26,10 +26,10 @@ export function ProductCard({ product }: ProductCardProps) {
     })
   };
 
-  const productURL = `/products/${product.id}`;
+  const productURL = `/products/${product.category.toLowerCase()}/${product.slug}`;
 
   return (
-    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 group border-2 border-transparent hover:border-primary hover:shadow-xl bg-card">
+    <Card className="flex flex-col h-full overflow-hidden transition-shadow duration-300 group hover:shadow-xl">
       <CardHeader className="p-0 relative">
         <Link href={productURL} aria-label={product.name}>
           <div className="aspect-[4/3] w-full relative overflow-hidden rounded-t-lg">
@@ -44,15 +44,15 @@ export function ProductCard({ product }: ProductCardProps) {
         </Link>
         <Badge variant="secondary" className="absolute top-3 left-3">{product.category}</Badge>
       </CardHeader>
-      <CardContent className="p-4 flex-grow flex flex-col">
-        <h3 className="text-base font-bold leading-tight mb-2 flex-grow">
-            <Link href={productURL} className="hover:text-primary transition-colors">
+      <CardContent className="p-4 flex-grow">
+        <h3 className="text-lg font-bold leading-tight mb-2">
+            <Link href={productURL}>
              {product.name}
             </Link>
         </h3>
-        <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
-          <div className="flex items-center gap-0.5">
-            <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
+        <div className="flex items-center gap-2 text-sm text-muted-foreground mt-2">
+          <div className="flex items-center gap-1">
+            <Star className="w-4 h-4 fill-yellow-400 text-yellow-500" />
             <span>{product.rating}</span>
           </div>
           <span>({product.reviews} reviews)</span>
@@ -60,9 +60,9 @@ export function ProductCard({ product }: ProductCardProps) {
       </CardContent>
       <CardFooter className="p-4 flex items-center justify-between">
         <p className="text-xl font-bold text-primary">₹{product.price.toLocaleString()}</p>
-        <Button size="sm" onClick={handleAddToCart} aria-label="Add to cart">
+        <Button size="sm" onClick={handleAddToCart}>
           <ShoppingCart className="mr-2 h-4 w-4" />
-          Add
+          Add to Cart
         </Button>
       </CardFooter>
     </Card>
