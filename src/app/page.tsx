@@ -1,12 +1,15 @@
+
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product-card";
-import { products } from "@/lib/products";
 import { PawPrint, Star, Gamepad2, SprayCan, HeartPulse, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import dbConnect from "@/lib/mongodb";
+import ProductModel from "@/models/Product";
+import { Product } from "@/lib/products";
 
 const categories = [
   { name: 'Food', href: '/category/food', icon: <PawPrint className="h-8 w-8" /> },
@@ -46,11 +49,15 @@ const reviews = [
       },
 ];
 
+async function getProducts(query: any, limit: number = 0) {
+  await dbConnect();
+  const products = await ProductModel.find(query).limit(limit).lean();
+  return JSON.parse(JSON.stringify(products)) as Product[];
+}
 
-export default function Home() {
-  const featuredProducts = products.slice(0, 4);
-  const newArrivals = products.slice(4, 8);
-
+export default async function Home() {
+  const featuredProducts = await getProducts({}, 4);
+  
   return (
     <div className="flex flex-col">
        <section className="w-full bg-secondary">

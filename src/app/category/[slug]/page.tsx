@@ -1,15 +1,29 @@
-'use client'
-import { useParams, notFound } from 'next/navigation';
-import { products } from '@/lib/products';
+
+import { notFound } from 'next/navigation';
 import { ProductCard } from '@/components/product-card';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Search, PawPrint } from 'lucide-react';
+import dbConnect from '@/lib/mongodb';
+import ProductModel from '@/models/Product';
+import { Product } from '@/lib/products';
 
-export default function CategoryPage() {
-    const { slug } = useParams();
+type CategoryPageProps = {
+  params: {
+    slug: string;
+  };
+};
+
+async function getProducts(categorySlug: string) {
+    await dbConnect();
+    const query = categorySlug !== 'deals' ? { categorySlug: categorySlug } : {};
+    const products = await ProductModel.find(query).lean();
+    return JSON.parse(JSON.stringify(products)) as Product[];
+}
+
+export default async function CategoryPage({ params }: CategoryPageProps) {
+    const { slug } = params;
     
-    // Capitalize first letter for display
     const categoryName = typeof slug === 'string' ? slug.charAt(0).toUpperCase() + slug.slice(1) : '';
 
     const validCategories = ['Food', 'Toys', 'Grooming', 'Health', 'Deals'];
@@ -17,9 +31,7 @@ export default function CategoryPage() {
         notFound();
     }
 
-    const filteredProducts = categoryName.toLowerCase() === 'deals' 
-        ? products // Show all products for 'Deals' for now
-        : products.filter(p => p.category.toLowerCase() === categoryName.toLowerCase());
+    const filteredProducts = await getProducts(slug);
 
     return (
         <div className="container mx-auto px-4 md:px-6 py-12">
@@ -27,7 +39,7 @@ export default function CategoryPage() {
                 <div>
                     <h1 className="text-3xl md:text-4xl font-bold tracking-tight">{categoryName}</h1>
                     <p className="text-muted-foreground mt-1">
-                        Showing {filteredProducts.length} of {products.length} products
+                        Showing {filteredProducts.length} products
                     </p>
                 </div>
                 <div className="flex w-full max-w-md items-center gap-2">

@@ -1,4 +1,9 @@
+
+'use client';
+
 import Link from "next/link"
+import { useRouter } from "next/navigation";
+import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -10,8 +15,55 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { PawPrint } from "lucide-react"
+import { useState } from "react";
 
 export default function SignupPage() {
+  const router = useRouter();
+  const { toast } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsLoading(true);
+
+    const formData = new FormData(e.currentTarget);
+    const firstName = formData.get('first-name');
+    const lastName = formData.get('last-name');
+    const email = formData.get('email');
+    const password = formData.get('password');
+
+    try {
+      const res = await fetch('/api/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ firstName, lastName, email, password }),
+      });
+
+      if (res.ok) {
+        toast({
+          title: "Account Created!",
+          description: "You have successfully signed up. Please log in.",
+        });
+        router.push('/login');
+      } else {
+        const data = await res.json();
+        toast({
+          title: "Signup Failed",
+          description: data.message || "An unexpected error occurred.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Could not connect to the server.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-8rem)] bg-background px-4 py-12">
         <Card className="mx-auto max-w-sm w-full shadow-xl border">
@@ -23,21 +75,22 @@ export default function SignupPage() {
                 <CardDescription>Join our community of pet lovers!</CardDescription>
             </CardHeader>
             <CardContent>
-                <form className="grid gap-4">
+                <form onSubmit={handleSubmit} className="grid gap-4">
                 <div className="grid grid-cols-2 gap-4">
                     <div className="grid gap-2">
                     <Label htmlFor="first-name">First name</Label>
-                    <Input id="first-name" placeholder="Max" required />
+                    <Input id="first-name" name="first-name" placeholder="Max" required />
                     </div>
                     <div className="grid gap-2">
                     <Label htmlFor="last-name">Last name</Label>
-                    <Input id="last-name" placeholder="Robinson" required />
+                    <Input id="last-name" name="last-name" placeholder="Robinson" required />
                     </div>
                 </div>
                 <div className="grid gap-2">
                     <Label htmlFor="email">Email</Label>
                     <Input
                     id="email"
+                    name="email"
                     type="email"
                     placeholder="m@example.com"
                     required
@@ -45,10 +98,10 @@ export default function SignupPage() {
                 </div>
                 <div className="grid gap-2">
                     <Label htmlFor="password">Password</Label>
-                    <Input id="password" type="password" />
+                    <Input id="password" name="password" type="password" required />
                 </div>
-                <Button type="submit" className="w-full mt-2">
-                    Create an account
+                <Button type="submit" className="w-full mt-2" disabled={isLoading}>
+                    {isLoading ? 'Creating Account...' : 'Create an account'}
                 </Button>
                 </form>
                 <div className="mt-4 text-center text-sm text-muted-foreground">

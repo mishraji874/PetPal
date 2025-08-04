@@ -1,12 +1,14 @@
 
 import { notFound } from 'next/navigation';
-import { products } from '@/lib/products';
 import Image from 'next/image';
 import { Star, ChevronRight } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { ProductCard } from '@/components/product-card';
 import { AddToCartButton } from './add-to-cart-button';
+import dbConnect from '@/lib/mongodb';
+import ProductModel from '@/models/Product';
+import { Product } from '@/lib/products';
 
 const mockReviews = [
   {
@@ -35,20 +37,29 @@ type ProductDetailPageProps = {
   };
 };
 
-export default function ProductDetailPage({ params }: ProductDetailPageProps) {
+async function getProduct(slug: string) {
+  await dbConnect();
+  const product = await ProductModel.findOne({ slug: slug }).lean();
+  return JSON.parse(JSON.stringify(product)) as Product | null;
+}
+
+async function getRelatedProducts(category: string, currentProductId: string) {
+    await dbConnect();
+    const products = await ProductModel.find({ category: category, id: { $ne: currentProductId } }).limit(4).lean();
+    return JSON.parse(JSON.stringify(products)) as Product[];
+}
+
+
+export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
   const { slug } = params;
 
-  const product = products.find((p) => p.slug === slug);
+  const product = await getProduct(slug);
 
   if (!product) {
     notFound();
   }
 
-  const relatedProducts = products
-    .filter(
-      (p) => p.category === product.category && p.id !== product.id
-    )
-    .slice(0, 4);
+  const relatedProducts = await getRelatedProducts(product.category, product.id);
 
   return (
     <div className="container mx-auto px-4 md:px-6 py-12 md:py-16">
