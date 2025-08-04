@@ -1,30 +1,9 @@
 
 // This script is used to seed the database with initial product data.
 // To run this script, execute `node seed.js` in your terminal.
-// Make sure you have your .env.local file set up with your MONGODB_URI.
+// Make sure you have your .env.local file set up with your Supabase credentials.
 
-const mongoose = require('mongoose');
-
-// dotenv is not needed here as Next.js automatically loads .env.local
-// when running scripts via `npm run`. If you run this script directly
-// with `node seed.js`, you'll need to handle env variables.
-// For simplicity, we'll assume it's run in an env where MONGODB_URI is set.
-
-const ProductSchema = new mongoose.Schema({
-  id: { type: String, required: true, unique: true },
-  name: { type: String, required: true },
-  slug: { type: String, required: true, unique: true },
-  description: { type: String, required: true },
-  price: { type: Number, required: true },
-  image: { type: String, required: true },
-  data_ai_hint: { type: String },
-  category: { type: String, required: true, enum: ['Food', 'Toys', 'Grooming', 'Health'] },
-  categorySlug: { type: String, required: true },
-  rating: { type: Number, required: true },
-  reviews: { type: Number, required: true },
-});
-
-const Product = mongoose.models.Product || mongoose.model('Product', ProductSchema);
+const { createClient } = require('@supabase/supabase-js');
 
 const products = [
   {
@@ -33,8 +12,7 @@ const products = [
     slug: 'premium-dog-food-chicken-rice',
     description: 'A balanced and nutritious meal for adult dogs, made with real chicken and wholesome rice.',
     price: 1899,
-    image: 'https://placehold.co/400x400',
-    data_ai_hint: 'dog food',
+    image: 'https://placehold.co/400x400.png',
     category: 'Food',
     categorySlug: 'food',
     rating: 4.8,
@@ -46,8 +24,7 @@ const products = [
     slug: 'interactive-cat-teaser-wand',
     description: 'Engage your cat in hours of fun with this durable and colorful teaser wand.',
     price: 499,
-    image: 'https://placehold.co/400x400',
-    data_ai_hint: 'cat toy',
+    image: 'https://placehold.co/400x400.png',
     category: 'Toys',
     categorySlug: 'toys',
     rating: 4.6,
@@ -59,8 +36,7 @@ const products = [
     slug: 'organic-pet-shampoo-lavender',
     description: 'Gentle and soothing shampoo for a clean and fresh coat. Made with organic ingredients.',
     price: 899,
-    image: 'https://placehold.co/400x400',
-    data_ai_hint: 'pet shampoo',
+    image: 'https://placehold.co/400x400.png',
     category: 'Grooming',
     categorySlug: 'grooming',
     rating: 4.9,
@@ -72,8 +48,7 @@ const products = [
     slug: 'hip-joint-supplements-for-dogs',
     description: "Support your dog's joint health and mobility with these tasty, chewable supplements.",
     price: 1299,
-    image: 'https://placehold.co/400x400',
-    data_ai_hint: 'pet supplements',
+    image: 'https://placehold.co/400x400.png',
     category: 'Health',
     categorySlug: 'health',
     rating: 4.7,
@@ -85,8 +60,7 @@ const products = [
     slug: 'durable-rubber-chew-bone',
     description: 'A nearly indestructible chew bone designed for aggressive chewers. Promotes dental health.',
     price: 699,
-    image: 'https://placehold.co/400x400',
-    data_ai_hint: 'dog toy',
+    image: 'https://placehold.co/400x400.png',
     category: 'Toys',
     categorySlug: 'toys',
     rating: 4.5,
@@ -98,8 +72,7 @@ const products = [
     slug: 'grain-free-cat-food-salmon',
     description: 'Delicious and healthy grain-free recipe with real salmon for cats with sensitive stomachs.',
     price: 2199,
-    image: 'https://placehold.co/400x400',
-    data_ai_hint: 'cat food',
+    image: 'https://placehold.co/400x400.png',
     category: 'Food',
     categorySlug: 'food',
     rating: 4.8,
@@ -111,8 +84,7 @@ const products = [
     slug: 'pet-grooming-gloves',
     description: 'Easily deshed and massage your pet with these effective grooming gloves.',
     price: 599,
-    image: 'https://placehold.co/400x400',
-    data_ai_hint: 'pet grooming',
+    image: 'https://placehold.co/400x400.png',
     category: 'Grooming',
     categorySlug: 'grooming',
     rating: 4.4,
@@ -124,8 +96,7 @@ const products = [
     slug: 'calming-chews-for-anxious-pets',
     description: 'Help your pet relax during stressful situations like thunderstorms or travel.',
     price: 1199,
-    image: 'https://placehold.co/400x400',
-    data_ai_hint: 'pet calming',
+    image: 'https://placehold.co/400x400.png',
     category: 'Health',
     categorySlug: 'health',
     rating: 4.6,
@@ -133,37 +104,75 @@ const products = [
   },
 ];
 
-async function seedDB() {
-  const MONGODB_URI = process.env.MONGODB_URI;
 
-  if (!MONGODB_URI) {
-    console.log('Please define the MONGODB_URI environment variable inside .env.local');
-    console.log("Database seeding skipped.");
+async function seedDB() {
+  // We need to load environment variables from .env.local
+  require('dotenv').config({ path: './.env.local' });
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+
+  if (!supabaseUrl || !supabaseAnonKey) {
+    console.error("Supabase URL or Anon Key is missing. Please check your .env.local file.");
     return;
   }
+  
+  // Use the service role key for admin-level access to bypass RLS for seeding.
+  if (!supabaseServiceRoleKey) {
+      console.warn("\nWARNING: SUPABASE_SERVICE_ROLE_KEY is not set in .env.local.");
+      console.warn("Seeding will be done with the public anon key.");
+      console.warn("This may fail if you have Row Level Security (RLS) enabled on the 'products' table.\n");
+  }
+
+  const supabase = createClient(supabaseUrl, supabaseServiceRoleKey || supabaseAnonKey);
+
+
+  console.log('Connected to Supabase. Starting to seed...');
+
+  // The table name is 'products'
+  const tableName = 'products';
 
   try {
-    await mongoose.connect(MONGODB_URI, {
-      bufferCommands: false,
-    });
+    // Supabase doesn't have a built-in way to "create table if not exists" via the client library.
+    // This must be done in the Supabase Dashboard SQL Editor first.
+    // We will assume the table exists but might be empty.
+    
+    // First, let's delete all existing rows to prevent duplicates on re-seeding.
+    console.log(`Deleting existing data from "${tableName}"...`);
+    const { error: deleteError } = await supabase.from(tableName).delete().gt('id', 0); // gt condition is a bit of a hack to delete all rows
+    if (deleteError) {
+        // If the error is that the table doesn't exist, we can ignore it and proceed.
+        if (deleteError.code === '42P01') {
+             console.log("Table 'products' does not exist yet. It will be created by the first insert if permissions allow. Skipping deletion.");
+        } else {
+            console.error('Error deleting data:', deleteError.message);
+            throw deleteError;
+        }
+    } else {
+        console.log('Existing data deleted.');
+    }
+    
+    // Now, insert the new data
+    console.log(`Inserting ${products.length} products...`);
+    const { data, error: insertError } = await supabase.from(tableName).insert(products);
 
-    console.log('Connected to MongoDB.');
+    if (insertError) {
+      console.error('Error inserting data:', insertError.message);
+      if(insertError.code === '42P01') {
+          console.error("\nERROR: The table 'products' does not exist in your Supabase database.");
+          console.error("Please create it first in the Supabase Dashboard > Table Editor > Create a new table.");
+          console.error("Ensure it has columns matching the product data (id, name, slug, description, etc.).\n");
+      }
+      throw insertError;
+    }
 
-    // Clear existing products
-    await Product.deleteMany({});
-    console.log('Cleared existing products.');
-
-    // Insert new products
-    await Product.insertMany(products);
     console.log('Database seeded successfully!');
+    console.log(`${products.length} products inserted.`);
 
   } catch (error) {
-    console.error('Error seeding database:', error);
-  } finally {
-    if (mongoose.connection.readyState === 1) {
-      await mongoose.disconnect();
-      console.log('Disconnected from MongoDB.');
-    }
+    console.error('\nSeeding failed. Please check the errors above.');
   }
 }
 

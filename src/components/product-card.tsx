@@ -59,7 +59,7 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
       </CardContent>
       <CardFooter className="p-4 flex items-center justify-between">
-        <p className="text-xl font-bold text-primary">₹{product.price.toLocaleString()}</p>
+        <p className="text-xl font-bold text-primary">Rs.{product.price.toLocaleString()}</p>
         <Button size="sm" onClick={handleAddToCart}>
           <ShoppingCart className="mr-2 h-4 w-4" />
           Add to Cart

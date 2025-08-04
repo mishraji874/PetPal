@@ -9,7 +9,7 @@ export type Product = {
   categorySlug: string;
   rating: number;
   reviews: number;
-  data_ai_hint?: string;
+  data_ai_hint: string;
   slug: string;
 };
 
@@ -29,7 +29,7 @@ export const products: Product[] = [
     slug: 'premium-dog-food-chicken-rice',
     description: 'A balanced and nutritious meal for adult dogs, made with real chicken and wholesome rice.',
     price: 1899,
-    image: 'https://placehold.co/400x400',
+    image: 'https://placehold.co/400x400.png',
     data_ai_hint: 'dog food',
     category: 'Food',
     categorySlug: 'food',
@@ -42,7 +42,7 @@ export const products: Product[] = [
     slug: 'interactive-cat-teaser-wand',
     description: 'Engage your cat in hours of fun with this durable and colorful teaser wand.',
     price: 499,
-    image: 'https://placehold.co/400x400',
+    image: 'https://placehold.co/400x400.png',
     data_ai_hint: 'cat toy',
     category: 'Toys',
     categorySlug: 'toys',
@@ -55,7 +55,7 @@ export const products: Product[] = [
     slug: 'organic-pet-shampoo-lavender',
     description: 'Gentle and soothing shampoo for a clean and fresh coat. Made with organic ingredients.',
     price: 899,
-    image: 'https://placehold.co/400x400',
+    image: 'https://placehold.co/400x400.png',
     data_ai_hint: 'pet shampoo',
     category: 'Grooming',
     categorySlug: 'grooming',
@@ -68,7 +68,7 @@ export const products: Product[] = [
     slug: 'hip-joint-supplements-for-dogs',
     description: 'Support your dog\'s joint health and mobility with these tasty, chewable supplements.',
     price: 1299,
-    image: 'https://placehold.co/400x400',
+    image: 'https://placehold.co/400x400.png',
     data_ai_hint: 'pet supplements',
     category: 'Health',
     categorySlug: 'health',
@@ -81,7 +81,7 @@ export const products: Product[] = [
     slug: 'durable-rubber-chew-bone',
     description: 'A nearly indestructible chew bone designed for aggressive chewers. Promotes dental health.',
     price: 699,
-    image: 'https://placehold.co/400x400',
+    image: 'https://placehold.co/400x400.png',
     data_ai_hint: 'dog toy',
     category: 'Toys',
     categorySlug: 'toys',
@@ -94,7 +94,7 @@ export const products: Product[] = [
     slug: 'grain-free-cat-food-salmon',
     description: 'Delicious and healthy grain-free recipe with real salmon for cats with sensitive stomachs.',
     price: 2199,
-    image: 'https://placehold.co/400x400',
+    image: 'https://placehold.co/400x400.png',
     data_ai_hint: 'cat food',
     category: 'Food',
     categorySlug: 'food',
@@ -107,7 +107,7 @@ export const products: Product[] = [
     slug: 'pet-grooming-gloves',
     description: 'Easily deshed and massage your pet with these effective grooming gloves.',
     price: 599,
-    image: 'https://placehold.co/400x400',
+    image: 'https://placehold.co/400x400.png',
     data_ai_hint: 'pet grooming',
     category: 'Grooming',
     categorySlug: 'grooming',
@@ -120,7 +120,7 @@ export const products: Product[] = [
     slug: 'calming-chews-for-anxious-pets',
     description: 'Help your pet relax during stressful situations like thunderstorms or travel.',
     price: 1199,
-    image: 'https://placehold.co/400x400',
+    image: 'https://placehold.co/400x400.png',
     data_ai_hint: 'pet calming',
     category: 'Health',
     categorySlug: 'health',

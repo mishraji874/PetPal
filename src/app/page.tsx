@@ -22,28 +22,28 @@ const reviews = [
     {
         name: 'Rohan Mehta',
         location: 'Mumbai',
-        avatar: 'https://placehold.co/100x100',
+        avatar: 'https://placehold.co/100x100.png',
         rating: 5,
         review: 'PetPal has been a game-changer. The quality is top-notch, and their customer service is always helpful. Highly recommended!',
       },
       {
         name: 'Aisha Khan',
         location: 'Delhi',
-        avatar: 'https://placehold.co/100x100',
+        avatar: 'https://placehold.co/100x100.png',
         rating: 5,
         review: 'I love the wide variety of products available. I can find everything I need for my cat, all in one place. The delivery is always super fast too!',
       },
       {
         name: 'Priya Sharma',
         location: 'Bangalore',
-        avatar: 'https://placehold.co/100x100',
+        avatar: 'https://placehold.co/100x100.png',
         rating: 5,
         review: 'The organic pet shampoo I bought is amazing! It leaves my lab\'s coat so soft and shiny. A must-buy for all pet parents.',
       },
       {
         name: 'Siddharth Verma',
         location: 'Kolkata',
-        avatar: 'https://placehold.co/100x100',
+        avatar: 'https://placehold.co/100x100.png',
         rating: 4,
         review: 'A great online store for pet supplies. The website is easy to navigate, and the prices are competitive. My dog loves the treats I bought from here.',
       },
@@ -90,7 +90,7 @@ export default async function Home() {
             </div>
             <div className="relative w-full h-80 md:h-96 rounded-lg overflow-hidden shadow-lg">
                 <Image
-                    src="https://placehold.co/1000x800"
+                    src="https://placehold.co/1000x800.png"
                     alt="Happy pets"
                     data-ai-hint="happy pets"
                     fill
@@ -159,7 +159,7 @@ export default async function Home() {
             </div>
              <div>
                 <Image 
-                    src="https://placehold.co/600x450"
+                    src="https://placehold.co/600x450.png"
                     alt="Pet grooming"
                     data-ai-hint="pet grooming"
                     width={600}

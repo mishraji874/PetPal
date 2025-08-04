@@ -22,7 +22,7 @@ export default function AboutPage() {
         <section className="mt-20 grid md:grid-cols-2 gap-12 items-center">
           <div className="relative w-full h-96 rounded-lg overflow-hidden shadow-xl">
              <Image
-                src="https://placehold.co/600x800"
+                src="https://placehold.co/600x800.png"
                 alt="Happy dog playing"
                 data-ai-hint="happy dog"
                 layout="fill"
